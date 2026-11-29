@@ -197,7 +197,7 @@ $('connectBtn').addEventListener('click',connect);$('loginBtn').addEventListener
   const {error}=await sb.auth.resetPasswordForEmail(email);
   if(error) alert(error.message);
   else alert('Password recovery email sent. Check your inbox.');
-});
+$('saveEntryBtn'):});
 $('saveEntryBtn').addEventListener('click',saveEntry);$('saveTargetBtn').addEventListener('click',saveTarget);$('logoutBtn').addEventListener('click',signOut);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
