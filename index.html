@@ -46,6 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <label for="email">Email address</label><input id="email" type="email" autocomplete="username">
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
 <div class="row" style="margin-top:14px"><button id="loginBtn">Sign in</button></div><div id="loginMsg" class="status"></div>
+ <button type="button" class="secondary" id="forgotBtn">Forgot password?</button>
 </section>
 
 <section id="app" class="hidden">
@@ -190,6 +191,13 @@ async function saveTarget(){
 }
 async function signOut(){await client.auth.signOut();user=null;profile=null;hide('app');show('login');$('password').value='';}
 $('connectBtn').addEventListener('click',connect);$('loginBtn').addEventListener('click',signIn);
+ $('#forgotBtn').addEventListener('click',async()=>{
+  const email=$('#email').value.trim();
+  if(!email){alert('Enter your email first');return;}
+  const {error}=await sb.auth.resetPasswordForEmail(email);
+  if(error) alert(error.message);
+  else alert('Password recovery email sent. Check your inbox.');
+});
 $('saveEntryBtn').addEventListener('click',saveEntry);$('saveTargetBtn').addEventListener('click',saveTarget);$('logoutBtn').addEventListener('click',signOut);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
