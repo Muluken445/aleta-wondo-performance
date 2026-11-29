@@ -114,6 +114,7 @@ function switchTab(name){
 }
 function connect(){
  const url=$('projectUrl').value.trim(), key=$('publicKey').value.trim();
+ alert('Connect button is working');
  if(!url.startsWith('https://')||!key){msg('setupMsg','Enter a valid Project URL and Publishable key.','error');return;}
  try{
   client=window.supabase.createClient(url,key);
