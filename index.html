@@ -191,8 +191,8 @@ async function saveTarget(){
 }
 async function signOut(){await client.auth.signOut();user=null;profile=null;hide('app');show('login');$('password').value='';}
 $('connectBtn').addEventListener('click',connect);$('loginBtn').addEventListener('click',signIn);
- $('#forgotBtn').addEventListener('click',async()=>{
-  const email=$('#email').value.trim();
+ $('forgotBtn').addEventListener('click',async()=>{
+  const email=$('email').value.trim();
   if(!email){alert('Enter your email first');return;}
   const {error}=await sb.auth.resetPasswordForEmail(email);
   if(error) alert(error.message);
