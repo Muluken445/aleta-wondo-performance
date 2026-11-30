@@ -195,7 +195,9 @@ $('connectBtn').addEventListener('click',connect);$('loginBtn').addEventListener
  $('forgotBtn').addEventListener('click',async()=>{
   const email=$('email').value.trim();
   if(!email){alert('Enter your email first');return;}
-  const {error}=await client.auth.resetPasswordForEmail(email);
+  const {error}=await client.auth.resetPasswordForEmail(email,{
+  redirectTo:'https://muluken445.github.io/aleta-wondo-performance/'
+});
   if(error) alert(error.message);
   else alert('Password recovery email sent. Check your inbox.');
   });
