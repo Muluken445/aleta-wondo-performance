@@ -201,7 +201,7 @@ $('connectBtn').addEventListener('click',connect);$('loginBtn').addEventListener
   if(error) alert(error.message);
   else alert('Password recovery email sent. Check your inbox.');
   });
-$('saveEntryBtn').addEventListener('click',saveEntry);$('saveTargetBtn').addEventListener('click',saveTarget);$('logoutBtn').addEventListener('click',logout);
+$('saveEntryBtn').addEventListener('click',saveEntry);$('saveTargetBtn').addEventListener('click',saveTarget);$('logoutBtn').addEventListener('click',signOut);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
 $('periodDate').value=today();$('targetMonth').value=today().slice(0,7);
