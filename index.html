@@ -113,7 +113,29 @@ function switchTab(name){
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
  ['overview','entry','targets','team'].forEach(t=>$(('tab-'+t)).classList.toggle('hidden',t!==name));
 }
-function connect(){
+let recoveryClient = null;
+
+function attachPasswordRecovery(){
+ if(!client || recoveryClient===client)return;
+ recoveryClient=client;
+
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY' && session){
+   setTimeout(async()=>{
+    const newPassword=prompt('Enter your new password (at least 6 characters):');
+    if(!newPassword)return;
+    if(newPassword.length<6){
+     alert('Password must be at least 6 characters.');
+     return;
+    }
+    const {error}=await client.auth.updateUser({password:newPassword});
+    if(error)alert('Password update failed: '+error.message);
+    else alert('Password updated successfully! You can now log in.');
+   },0);
+  }
+ });
+}
+ function connect(){
  const url=$('projectUrl').value.trim(), key=$('publicKey').value.trim();
  if(!url.startsWith('https://')||!key){msg('setupMsg','Enter a valid Project URL and Publishable key.','error');return;}
  try{
