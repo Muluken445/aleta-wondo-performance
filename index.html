@@ -147,7 +147,14 @@ function attachPasswordRecovery(){
 }
 async function loadClient(){
  const url=localStorage.getItem(keys.url),key=localStorage.getItem(keys.key);
- if(url&&key){$('projectUrl').value=url;$('publicKey').value=key;client=window.supabase.createClient(url,key);hide('setup');show('login');}
+ if(url&&key){
+ $('projectUrl').value=url;
+ $('publicKey').value=key;
+ client=window.supabase.createClient(url,key);
+ attachPasswordRecovery();
+ hide('setup');
+ show('login');
+}
 }
 async function signIn(){
  msg('loginMsg','Signing in…');
