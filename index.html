@@ -140,6 +140,7 @@ function attachPasswordRecovery(){
  if(!url.startsWith('https://')||!key){msg('setupMsg','Enter a valid Project URL and Publishable key.','error');return;}
  try{
   client=window.supabase.createClient(url,key);
+  attachPasswordRecovery();
   localStorage.setItem(keys.url,url);localStorage.setItem(keys.key,key);
   hide('setup');show('login');msg('loginMsg','Connection ready. Sign in with your account.','success');
  }catch(e){msg('setupMsg',e.message,'error');}
